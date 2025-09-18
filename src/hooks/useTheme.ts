@@ -1,59 +1,34 @@
 import { useMemo } from 'react';
 import { useColorScheme } from 'react-native';
-import { COLORS, SPACING, TYPOGRAPHY, BORDER_RADIUS, SHADOWS, COMPONENT_SIZES } from '@/constants/design-system';
-import { useAppStore } from '@/store/appStore';
+import { SPACING, BORDER_RADIUS, SHADOWS, COMPONENT_SIZES } from '@/constants/design-system';
+import { useBranding } from './useBranding';
 
 export function useTheme() {
   const systemColorScheme = useColorScheme();
-  const { theme, organization } = useAppStore();
+  const { config, colors: brandColors, typography: brandTypography } = useBranding();
 
-  const effectiveTheme = theme === 'auto' ? systemColorScheme : theme;
+  const effectiveTheme = config.theme === 'auto' ? systemColorScheme : config.theme;
   const isDark = effectiveTheme === 'dark';
 
   const colors = useMemo(() => {
-    if (isDark) {
-      return {
-        // Dark theme colors
-        background: COLORS.neutral[900],
-        surface: COLORS.neutral[800],
-        surfaceVariant: COLORS.neutral[700],
-        onBackground: COLORS.neutral[50],
-        onSurface: COLORS.neutral[100],
-        onSurfaceVariant: COLORS.neutral[300],
-        primary: organization?.branding.primaryColor || COLORS.primary[500],
-        secondary: organization?.branding.secondaryColor || COLORS.primary[300],
-        error: COLORS.error[500],
-        warning: COLORS.warning[500],
-        success: COLORS.success[500],
-        info: COLORS.primary[500],
-        border: COLORS.neutral[700],
-        divider: COLORS.neutral[800],
-        ...COLORS,
-      };
-    }
-
     return {
-      // Light theme colors
-      background: COLORS.neutral[50],
-      surface: COLORS.neutral[50],
-      surfaceVariant: COLORS.neutral[100],
-      onBackground: COLORS.neutral[900],
-      onSurface: COLORS.neutral[900],
-      onSurfaceVariant: COLORS.neutral[600],
-      primary: organization?.branding.primaryColor || COLORS.primary[500],
-      secondary: organization?.branding.secondaryColor || COLORS.primary[300],
-      error: COLORS.error[500],
-      warning: COLORS.warning[500],
-      success: COLORS.success[500],
-      info: COLORS.primary[500],
-      border: COLORS.neutral[200],
-      divider: COLORS.neutral[100],
-      ...COLORS,
+      // Couleurs de branding
+      ...brandColors,
+      
+      // Couleurs d'interface
+      background: brandColors.neutral[50],
+      surface: brandColors.neutral[50],
+      surfaceVariant: brandColors.neutral[100],
+      onBackground: brandColors.neutral[900],
+      onSurface: brandColors.neutral[900],
+      onSurfaceVariant: brandColors.neutral[600],
+      border: brandColors.neutral[200],
+      divider: brandColors.neutral[100],
     };
-  }, [isDark, organization?.branding]);
+  }, [brandColors, isDark]);
 
   const spacing = useMemo(() => SPACING, []);
-  const typography = useMemo(() => TYPOGRAPHY, []);
+  const typography = useMemo(() => brandTypography, [brandTypography]);
   const borderRadius = useMemo(() => BORDER_RADIUS, []);
   const shadows = useMemo(() => SHADOWS, []);
   const componentSizes = useMemo(() => COMPONENT_SIZES, []);

@@ -1,10 +1,10 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useFonts } from '@/hooks/useFonts';
 
 // Import global styles
 import '../global.css';
@@ -23,10 +23,7 @@ const queryClient = new QueryClient({
 });
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
-    // System fonts are loaded by default
-    // Add custom fonts here if needed
-  });
+  const { fontsLoaded, fontError } = useFonts();
 
   useEffect(() => {
     if (fontsLoaded) {

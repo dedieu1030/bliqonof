@@ -18,6 +18,7 @@ export default function TabLayout() {
           height: Platform.OS === 'ios' ? 88 : 64,
           paddingBottom: Platform.OS === 'ios' ? 32 : 8,
           paddingTop: 8,
+          paddingHorizontal: 0,
         },
         tabBarLabelStyle: {
           fontSize: 12,
@@ -28,6 +29,8 @@ export default function TabLayout() {
           backgroundColor: colors.neutral[50],
           borderBottomColor: colors.neutral[200],
           borderBottomWidth: 1,
+          elevation: 0,
+          shadowOpacity: 0,
         },
         headerTitleStyle: {
           fontSize: 18,

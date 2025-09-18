@@ -4,10 +4,26 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { useAppStore } from '@/store/appStore';
+import { useBranding } from '@/hooks/useBranding';
+import { 
+  FontSelector, 
+  ColorSelector, 
+  ThemeSelector, 
+  BrandingPreview 
+} from '@/components/UI/BrandingComponents';
+import { FontTest } from '@/components/UI/FontTest';
 
 export default function SettingsScreen() {
   const { colors, spacing, typography } = useTheme();
   const { user, organization, theme, setTheme, logout } = useAppStore();
+  const { 
+    config, 
+    setFontFamily, 
+    setPrimaryColor, 
+    setSecondaryColor, 
+    setTheme: setBrandTheme,
+    resetBranding 
+  } = useBranding();
 
   const styles = StyleSheet.create({
     container: {
@@ -15,16 +31,19 @@ export default function SettingsScreen() {
       backgroundColor: colors.neutral[50],
     },
     content: {
-      padding: spacing.lg,
+      paddingHorizontal: spacing.lg,
+      paddingTop: 0,
+      paddingBottom: spacing.xl,
     },
     header: {
-      marginBottom: spacing['2xl'],
+      marginBottom: 0,
+      paddingTop: 50, // Compensate for status bar
     },
     title: {
       fontSize: typography.headline['2xl'].fontSize,
       fontWeight: typography.headline['2xl'].fontWeight,
       color: colors.neutral[900],
-      marginBottom: spacing.sm,
+      marginBottom: spacing.xs,
     },
     subtitle: {
       fontSize: typography.body.base.fontSize,
@@ -131,7 +150,7 @@ export default function SettingsScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={[]}>
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
@@ -267,6 +286,65 @@ export default function SettingsScreen() {
               thumbColor={colors.primary[500]}
             />
           </View>
+        </View>
+
+        {/* Branding */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Personnalisation</Text>
+          
+          {/* Aperçu du branding */}
+          <BrandingPreview />
+          
+          {/* Test de police */}
+          <FontTest />
+          
+          {/* Sélecteur de police */}
+          <FontSelector
+            selectedFont={config.fontFamily}
+            onFontChange={setFontFamily}
+          />
+          
+          {/* Sélecteur de couleurs */}
+          <ColorSelector
+            title="Couleur primaire"
+            selectedColor={config.primaryColor}
+            onColorChange={setPrimaryColor}
+          />
+          
+          <ColorSelector
+            title="Couleur secondaire"
+            selectedColor={config.secondaryColor}
+            onColorChange={setSecondaryColor}
+          />
+          
+          {/* Sélecteur de thème */}
+          <ThemeSelector
+            selectedTheme={config.theme}
+            onThemeChange={setBrandTheme}
+          />
+          
+          {/* Bouton de réinitialisation */}
+          <TouchableOpacity 
+            style={[styles.settingItem, { backgroundColor: colors.error[50], borderColor: colors.error[200] }]}
+            onPress={resetBranding}
+          >
+            <View style={styles.settingLeft}>
+              <Ionicons 
+                name="refresh-outline" 
+                size={24} 
+                color={colors.error[700]} 
+                style={styles.settingIcon}
+              />
+              <View style={styles.settingText}>
+                <Text style={[styles.settingTitle, { color: colors.error[700] }]}>
+                  Réinitialiser le branding
+                </Text>
+                <Text style={[styles.settingDescription, { color: colors.error[600] }]}>
+                  Restaurer les paramètres par défaut
+                </Text>
+              </View>
+            </View>
+          </TouchableOpacity>
         </View>
 
         {/* Data & Sync */}

@@ -22,10 +22,13 @@ export default function DashboardScreen() {
       backgroundColor: colors.neutral[50],
     },
     content: {
-      padding: spacing.lg,
+      paddingHorizontal: spacing.lg,
+      paddingTop: 0,
+      paddingBottom: spacing.lg,
     },
     header: {
-      marginBottom: spacing['2xl'],
+      marginBottom: 0,
+      paddingTop: 50, // Compensate for status bar
     },
     title: {
       fontSize: typography.headline['2xl'].fontSize,
@@ -108,7 +111,7 @@ export default function DashboardScreen() {
   });
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={[]}>
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
